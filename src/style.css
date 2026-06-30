@@ -1,0 +1,192 @@
+
+html {
+  -webkit-text-size-adjust: 100%; /* 画面回転時の文字サイズ自動調整を防ぐ */
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0); /* タップ時の青い背景を消す */
+}
+body {
+  margin: 0;
+  font-family: "sans-serif";
+  background-color: darkgreen;
+  padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.2以前用 */
+  padding-bottom: env(safe-area-inset-bottom); /* iOS 11.3以降用 */
+}
+
+.init_cont {
+  font-family: "Monaco";
+  color: white;
+  text-align: center;
+  H1 {
+    padding-top: 1em;
+  }
+  h2 {
+    font-size: 1.2em;
+    border-left: 0.5em solid white;
+    padding-left: 0.5em;
+  }
+  .nplayers {
+    button {
+      --hh: 2em;
+      height: var(--hh);
+      border: 1px solid rgba(0,0,0, 0.2);
+      border-radius: var(--hh);
+      background-color: rgba(0,0,0, 0.2);
+      font-size: 1em;
+      color: white;
+      width: 80svmin;
+    }
+  }
+  .rulebook {
+    margin: 1em;
+    text-align: left;
+  }
+}
+.init_cont::after {
+  content: "0";
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, 0%); /* 中央に配置 */
+  font-family: "Monaco";
+  font-size: 50svmin;
+  color: rgba(0,0,0, 0.2);
+  z-index: -1;
+  white-space: nowrap;
+}
+
+.cont {
+  /*display: flex;*/
+  display: none;
+
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100svh;
+  position: relative;
+
+  span.card  {
+    --ww: 7svmin;
+    --hh: 10svmin;
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+    text-align: center;
+    border: 0.7svmin solid white;
+    border-radius: 1svmin;
+    font-family: "Monaco";
+    font-size: calc(var(--ww) - 1svmin);
+    font-weight: bold;
+    width: var(--ww);
+    line-height: var(--hh);
+    height: var(--hh);
+    color: white;
+  }
+  span.card-mini  {
+    --ww: 7svmin;
+    --hh: 7svmin;
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+    text-align: center;
+    border-radius: 0.8svmin;
+    font-family: "Monaco";
+    font-size: calc(var(--ww) - 1svmin);
+    width: var(--ww);
+    line-height: var(--hh);
+    height: var(--hh);
+    color: white;
+  }
+  .ura {
+    background:
+      radial-gradient(at 0% 0%, rgba(255,123,0,0.8) 0%, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(0,198,255,0.8) 0%, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(0,114,255,0.8) 0%, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(255,200,55,0.8) 0%, transparent 50%);
+    background-color: #ffffff;
+  }
+  .ura::before { content: '0'; color: rgba(0,0,255, 0.1); }
+  .c0 { background-color: crimson;            }
+  .c1 { background-color: green;              }
+  .c2 { background-color: mediumblue;         }
+  .c3 { background-color: gold;               }
+  .c4 { background-color: peru;               }
+  .c5 { background-color: orchid;             }
+  .c6 { background-color: #222222;            }
+  .r1::before { content: '1'; }
+  .r2::before { content: '2'; }
+  .r3::before { content: '3'; }
+  .r4::before { content: '4'; }
+  .r5::before { content: '5'; }
+  .r6::before { content: '6'; }
+  .r7::before { content: '7'; }
+  .r8::before { content: '8'; }
+
+  .hand_area {
+    font-family: "Monaco";
+  }
+  .cpu_hand {
+    width: 100%;
+    text-align: center;
+  }
+  .human_hand {
+    width: 100%;
+    text-align: center;
+  }
+  .ba_area {
+    width: 100%;
+    font-family: "Monaco";
+    text-align: center;
+  }
+  p.player_info {
+    margin: 0.5rem 0;
+    line-height: 1.2rem;
+  }
+  p#ba_info {
+    margin: 0;
+    font-family: "Monaco";
+    font-size: 0.8rem;
+    /*text-align: right;*/
+  }
+
+  .but_div {
+    margin: 1em;
+    display: grid;
+    font-family: "Monaco";
+    font-size: 3svmin;
+    grid-template-columns: 9em 1fr 9em;
+    gap: 1svmin;
+    #sort_button {
+      --co: brown;
+      background-color: aliceblue;
+      border-radius: 0.5svmin;
+      border: 2px solid lightslategray;
+      color: steelblue;
+    }
+    #cur_sum {
+      text-align: center;
+    }
+    #knock_button {
+      --co: brown;
+      background-color: yellow;
+      border-radius: 0.5svmin;
+      border: 2px solid saddlebrown;
+      color: brown;
+    }
+  }
+  .msg_area {
+    margin: 3svmin 0;
+    font-size: 1.2rem;
+    color: white;
+  }
+}
+.cont::after {
+  content: "0";
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, 0%); /* 中央に配置 */
+  font-family: "Monaco";
+  font-size: 50svmin;
+  color: rgba(0,0,0, 0.2);
+  z-index: -1;
+  white-space: nowrap;
+}

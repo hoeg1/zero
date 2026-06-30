@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
+    <title>Reiner Knizia's ZERO</title>
+    <script type="module" src="./src/gui.js"></script>
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <div class="init_cont" id="rule_cont">
+      <H1>ZERO</H1>
+      <div class="nplayers">
+        <button id="play-4" value="4">4 players</button><br><br>
+        <button id="play-5" value="5">5 players</button><br><br>
+        <button id="play-3" value="3">3 players</button><br><br>
+      </div>
+      <div class="rulebook">
+    <p>　<b>ZERO</b> はドイツのゲームデザイナー <b>Reiner Knizia</b> 博士が発明した麻雀風のカードゲームで、麻雀とは逆に<b>点数の少なさ</b>を競います。最強の役にはタイトルと同じ「ゼロ」という名前がつけられています。</p>
+    <p>　ルールはとても簡単で、手番は手札の好きな１枚を５枚ある場のどれか１枚と交換するか、誰よりも失点が少ない役を作れたと思ったら「ノック」するだけ。</p>
+    <p>　最初のノックにはなんの意味もありません——しかし２回目のノックがあったとき、１巡後、手札の失点が最も少ないプレイヤーが勝利します！</p>
+    <p>　３から５人で遊べます。４人プレイがおすすめです。</p>
+    <p>&nbsp;</p>
+
+    <H2>ゲームの目的</H2>
+    <p>　人数と同じだけディール（手札が配られて、その手札による勝負が終わるまでのこと。ラウンド）をプレイし、累計失点が最も少なかったプレイヤーの勝ちです。同点なら引き分けです。</p>
+    <p>&nbsp;</p>
+
+    <H2>使う道具</H2>
+    <p>　７色 × １〜８ランクの、合計５６枚のカードを使います。</p>
+    <p>&nbsp;</p>
+
+    <H2>ディールのはじまり</H2>
+    <p>　乱数で決定された最初のディーラー（配り役）が全員に<b>９枚の手札</b>を配り、さらに表向きで<b>５枚の場札</b>をテーブルに配置します。配り残しのカードは伏せたまま脇に避け、このディールでは使いません。</p>
+    <p>　席順でディーラーの次のプレイヤーからプレイを始めます。以降、ディーラーはディールごとに席順で交代します。</p>
+    <p>&nbsp;</p>
+
+    <H2>プレイ</H2>
+    <p>　手番プレイヤーは次のどちらかひとつを<b>必ず</b>プレイします:</p>
+    <ol>
+      <li><p>手札の１枚と場札の１枚を交換します。</p>
+        <p>交換した結果、手札が後述の計算式で０点になった場合は必ず<b>「ゼロ！」</b>と宣言します。手番がゼロを宣言したら、次に説明する「ノック」の有無によらず <b>ディールは即座に終了</b> します。</p>
+      </li>
+      <li><p>机を軽くコンコンと叩いて<b>「ノック」</b>を宣言します。</p>
+        <p>ノックの結果には次の３通りがあり得ます:</p>
+        <ol>
+          <li>それがこのディールで <b><i>最初の</i></b> ノックだった場合、単なるパスと同じ扱いになります。一度ノックを選んだ人でも次の手番では自由に行動できます。</li>
+          <li>それがこのディールで <b><i>２回目の</i></b> ノックだった場合、ノックしたプレイヤー<b>以外</b>の全員が１回だけ手番を行い、<b>ディールが終了</b> します。</li>
+          <li>それがこのディールで <b><i>３回目以上の</i></b> ノックならば（つまり２回目のノックがあったのでもうすぐディールが終了するけれど、手札を交換したくない場合は）、最初のノックと同様に、単なるパスとして扱われます。</li>
+        </ol>
+        <p>注意点として、ノックの回数は個人ではなく全プレイヤーの合計として数えます。つまり、最初にノックしたのとは別のプレイヤーがノックしたとき、そのノックは通算２回目と数えるのです。</p>
+      </li>
+    </ol>
+    <p>&nbsp;</p>
+
+    <H2>失点の計算</H2>
+    <p>　そうしてあるディールが終了したら、各プレイヤーは次のように <b>失点</b> します:</p>
+    <ul>
+      <li><p>手札のうち <b>そのランクが５枚以上ある</b> か、<b>その色が５枚以上ある</b> ようなカードは <b>どれも０失点</b> です。</p></li>
+      <li><p>そうでない手札は <b>そのランクだけ失点</b> しますが、このとき同じランクの手札は <b>１回だけ</b> 評価します。</p>
+          <p>１枚の「７」と４枚の「７７７７」に違いはありません。枚数によらず「失点７」と計算するということです。</p>
+      </li>
+    </ul>
+    <p>&nbsp;</p>
+    <p>　具体例として、「<b><font color="red">８６４２１</font> <font color="black">７８</font> <font color="blue">８</font></b>」という手札は:</p>
+    <ul>
+      <li>赤いカードが <b>５枚</b> あるので、赤のカードは <b>どれも０点</b> として失点計算から除外されます。</li>
+      <li>続いて、赤くない手札のうち <b>"ランク８"</b> が （<font color="black">８</font>と<font color="blue">８</font>の）<b>２枚</b> あるので、この２枚は <b>合計でマイナス８点</b> になります。</li>
+      <li>それ以外のカードは <font color="black">黒の７</font> だけで、これは普通に <b>マイナス７点</b> です。</li>
+    </ul>
+    <p>　——合計すると、上記の例は <b>-8 + -7 = -15pt の失点</b> になります。</p>
+    <p>&nbsp;</p>
+
+    <H2>特別な宣言「ゼロ」</H2>
+    <p>　上記の得点計算ルールに従うと、次のような手札は計算上 <b>０失点</b> になります。</p>
+    <p>　例: 「<b><font color="red">５４３２ "１"</font> <font color="blue">１</font><font color="yellow">１</font><font color="brown">１</font><font color="black">１</font></b>」</p>
+    <p>　例のうち、赤の１は赤色が５枚あるので０点だし、ランク１のカードが５枚あるので、<b>いずれにしろ</b> ０点になります。</p>
+    <p>　他の手札を見てみると、どのカードも「同じ色が５枚」もしくは「同じランクが５枚」の <b>少なくともひとつを満たす</b> ので、いずれも失点は <b>０点</b> です——つまり、すべての手札が０失点です！</p>
+    <p>　こうして手札がゼロになったプレイヤーは <b>必ず</b> ゼロを宣言しなくてはいけません（このアプリでは自動で宣言されます）。</p>
+    <p>　というか、手札がゼロになったことを隠す利点はありません。ゼロの宣言はそれまでのノック回数によらず <b>ディールを突然終了させる</b> ので、ほとんど確実に、他のプレイヤーに大量失点を負わせます。ゼロの奇襲を決めたときの快感がこのゲームの醍醐味のひとつです。</p>
+    <p>&nbsp;</p>
+    <p>　なお、初期手札がゼロだったときも「ゼロ」は自動で宣言され「<b>天和！</b>」と表示されるようプログラムされています……が、筆者は経験したことがありません。２０００回ほど手札を生成してみましたが、初期手札がゼロだったことは一度もありませんでした。最初の手札は平均２５〜２６点で、１０点以下が配られることは稀です。</p>
+    <p>&nbsp;</p>
+
+    <H2>ゲームの終了</H2>
+    <p>　失点計算が終わったら席順で次のプレイヤーがディーラーを務めます。</p>
+    <p>　全員がディーラーを務めたらゲーム終了で、最も失点の少ないプレイヤーが優勝です。同点ならその全員が優勝とします。</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+
+    <H2>アプリの操作</H2>
+    <p>　スタートメニューからプレイ人数を選ぶと適当な対戦相手（ＣＰＵ）が作られてゲームが始まります。STARTボタンを押してください。</p>
+    <p>　あなたの手札のすぐ真下に表示されている数が現在の失点値です。この値を参考に、手番になったら「手札をタップして選ぶ → 場のカードを選ぶ」か、その逆をしてください。どちらでも結果は同じです。ノックしたいときは最初に「START」と書かれていたボタンを（KNOCKに変わっているはずなので）押します。</p>
+    <p>　「S Sort」ボタンは色（SUIT）でカードを並べ替えます。このボタンは１回押すと「R Sort」に変化し、押すとランクでカードを並べ替えます。初期値はランク・ソートで、手札を場札と交換するたび自動的にソートされます。</p>
+    <p>　ＣＰＵは名前に応じて微妙に戦略を変えます。つまり、同じ名前ならいつでも同じようなプレイをするということです。</p>
+    <p>　ＣＰＵは基本的にポンコツであまり強くはありませんが、このプログラムはあなたにだけ不利な手札を配ったり、ＣＰＵにだけ有利な手札を配ったり、ＣＰＵたちを結託させ、あなたひとりを攻撃させたりといった不正をしません。その手の不正がＯＫならば即座に激強ＣＰＵを作れるのですが、プレイしていてつまらないのでね……。</p>
+    <p>&nbsp;</p>
+    <p>　このプログラムは node.js でも実行できます。</p>
+    <p>&nbsp;</p>
+      </div>
+    </div>
+    <div class="cont" id="main_cont">
+      <div class="hand_area">
+        <p class="player_info" id="cpu-0-info" ></p>
+        <div class="cpu_hand" id="cpu-0-hand">
+          <span id="cpu-0-hand-0" class="card-mini ura"></span>
+          <span id="cpu-0-hand-1" class="card-mini ura"></span>
+          <span id="cpu-0-hand-2" class="card-mini ura"></span>
+          <span id="cpu-0-hand-3" class="card-mini ura"></span>
+          <span id="cpu-0-hand-4" class="card-mini ura"></span>
+          <span id="cpu-0-hand-5" class="card-mini ura"></span>
+          <span id="cpu-0-hand-6" class="card-mini ura"></span>
+          <span id="cpu-0-hand-7" class="card-mini ura"></span>
+          <span id="cpu-0-hand-8" class="card-mini ura"></span>
+        </div>
+        <p id="cpu-1-info" class="player_info"></p>
+        <div class="cpu_hand" id="cpu-1-hand">
+          <span id="cpu-1-hand-0" class="card-mini ura"></span>
+          <span id="cpu-1-hand-1" class="card-mini ura"></span>
+          <span id="cpu-1-hand-2" class="card-mini ura"></span>
+          <span id="cpu-1-hand-3" class="card-mini ura"></span>
+          <span id="cpu-1-hand-4" class="card-mini ura"></span>
+          <span id="cpu-1-hand-5" class="card-mini ura"></span>
+          <span id="cpu-1-hand-6" class="card-mini ura"></span>
+          <span id="cpu-1-hand-7" class="card-mini ura"></span>
+          <span id="cpu-1-hand-8" class="card-mini ura"></span>
+        </div>
+        <p id="cpu-2-info" class="player_info"></p>
+        <div class="cpu_hand" id="cpu-2-hand">
+          <span id="cpu-2-hand-0" class="card-mini ura"></span>
+          <span id="cpu-2-hand-1" class="card-mini ura"></span>
+          <span id="cpu-2-hand-2" class="card-mini ura"></span>
+          <span id="cpu-2-hand-3" class="card-mini ura"></span>
+          <span id="cpu-2-hand-4" class="card-mini ura"></span>
+          <span id="cpu-2-hand-5" class="card-mini ura"></span>
+          <span id="cpu-2-hand-6" class="card-mini ura"></span>
+          <span id="cpu-2-hand-7" class="card-mini ura"></span>
+          <span id="cpu-2-hand-8" class="card-mini ura"></span>
+        </div>
+        <p id="cpu-3-info" class="player_info"></p>
+        <div class="cpu_hand" id="cpu-3-hand">
+          <span id="cpu-3-hand-0" class="card-mini ura"></span>
+          <span id="cpu-3-hand-1" class="card-mini ura"></span>
+          <span id="cpu-3-hand-2" class="card-mini ura"></span>
+          <span id="cpu-3-hand-3" class="card-mini ura"></span>
+          <span id="cpu-3-hand-4" class="card-mini ura"></span>
+          <span id="cpu-3-hand-5" class="card-mini ura"></span>
+          <span id="cpu-3-hand-6" class="card-mini ura"></span>
+          <span id="cpu-3-hand-7" class="card-mini ura"></span>
+          <span id="cpu-3-hand-8" class="card-mini ura"></span>
+        </div>
+      </div>
+      <p class="msg_area" id="mes"></p>
+      <div class="ba_area">
+        <div id="ba">
+          <span id="ba-card-0" class="card ura"></span>
+          <span id="ba-card-1" class="card ura"></span>
+          <span id="ba-card-2" class="card ura"></span>
+          <span id="ba-card-3" class="card ura"></span>
+          <span id="ba-card-4" class="card ura"></span>
+        </div>
+        <p id="ba_info"></p>
+      </div>
+      <div class="hand_area">
+        <p id="human-info" class="player_info"></p>
+        <div class="human_hand">
+          <span id="human-hand-0" class="card ura"></span>
+          <span id="human-hand-1" class="card ura"></span>
+          <span id="human-hand-2" class="card ura"></span>
+          <span id="human-hand-3" class="card ura"></span>
+          <span id="human-hand-4" class="card ura"></span>
+          <span id="human-hand-5" class="card ura"></span>
+          <span id="human-hand-6" class="card ura"></span>
+          <span id="human-hand-7" class="card ura"></span>
+          <span id="human-hand-8" class="card ura"></span>
+        </div>
+        <div class="but_div">
+          <button id="sort_button">S Sort</button>
+          <span id="cur_sum">- ? -</span>
+          <button id="knock_button">START</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
