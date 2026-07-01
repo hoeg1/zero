@@ -5,14 +5,13 @@ html {
 }
 body {
   margin: 0;
-  font-family: "sans-serif";
+  font-family: "SF Mono", Monaco, Menlo, Consolas, "Courier New", monospace;
   background-color: darkgreen;
   padding-bottom: constant(safe-area-inset-bottom); /* iOS 11.2以前用 */
   padding-bottom: env(safe-area-inset-bottom); /* iOS 11.3以降用 */
 }
 
 .init_cont {
-  font-family: "Monaco";
   color: white;
   text-align: center;
   H1 {
@@ -46,7 +45,6 @@ body {
   top: 0%;
   left: 50%;
   transform: translate(-50%, 0%); /* 中央に配置 */
-  font-family: "Monaco";
   font-size: 50svmin;
   color: rgba(0,0,0, 0.2);
   z-index: -1;
@@ -72,7 +70,6 @@ body {
     text-align: center;
     border: 0.7svmin solid white;
     border-radius: 1svmin;
-    font-family: "Monaco";
     font-size: calc(var(--ww) - 1svmin);
     font-weight: bold;
     width: var(--ww);
@@ -88,7 +85,6 @@ body {
     display: inline-block;
     text-align: center;
     border-radius: 0.8svmin;
-    font-family: "Monaco";
     font-size: calc(var(--ww) - 1svmin);
     width: var(--ww);
     line-height: var(--hh);
@@ -121,7 +117,8 @@ body {
   .r8::before { content: '8'; }
 
   .hand_area {
-    font-family: "Monaco";
+    /*background-color: rgba(0,0,0, 0.1);*/
+    width: 95svmin;
   }
   .cpu_hand {
     width: 100%;
@@ -133,7 +130,6 @@ body {
   }
   .ba_area {
     width: 100%;
-    font-family: "Monaco";
     text-align: center;
   }
   p.player_info {
@@ -142,15 +138,13 @@ body {
   }
   p#ba_info {
     margin: 0;
-    font-family: "Monaco";
-    font-size: 0.8rem;
-    /*text-align: right;*/
+    font-size: 1rem;
+    line-height: 1.6rem;
   }
 
   .but_div {
     margin: 1em;
     display: grid;
-    font-family: "Monaco";
     font-size: 3svmin;
     grid-template-columns: 9em 1fr 9em;
     gap: 1svmin;
@@ -173,7 +167,7 @@ body {
     }
   }
   .msg_area {
-    margin: 3svmin 0;
+    margin: 2svmin 0;
     font-size: 1.2rem;
     color: white;
   }
@@ -184,7 +178,6 @@ body {
   top: 0%;
   left: 50%;
   transform: translate(-50%, 0%); /* 中央に配置 */
-  font-family: "Monaco";
   font-size: 50svmin;
   color: rgba(0,0,0, 0.2);
   z-index: -1;

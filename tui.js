@@ -5,6 +5,7 @@ import { parseArgs, styleText } from 'node:util';
 import { Zero, Rand, Player, Te,
   get_sum, to_suit, to_rank,
   VER, TIT,
+  CPU,
 } from "./src/zero.js";
 
 const COL = ['red','green','blue','yellow','magenta','white', 'dim'];
@@ -212,7 +213,7 @@ const show_usage = () => {
 --version, -v    ... バージョンのみ表示。
 --rule, -r       ... 詳細なルールを表示。
 
---nplayers, -n N ... N 人で遊ぶ: N は 3, 4, 5 のどれかで、初期値は４人です。
+--nplayers, -n N ... プレイ人数を指定。N は 2 ~ 5 で、指定しなければ 4 。
 
 [プレイの指示]
   ゲーム画面の '> ' のあとに、次のようにタイプします。
@@ -232,7 +233,7 @@ const show_usage = () => {
 const show_rule = () => console.log(`${TIT}
 
 [遊び方]
-　Zero は ドイツのゲームデザイナー Reiner Knizia 博士が発明した麻雀ゲームです。
+　ZERO は ドイツのゲームデザイナー Reiner Knizia 博士が発明した麻雀ゲームです。
 　プレイヤーは９枚の手札を場のカードと交換し、誰よりも *失点の少ない役* を
 作れたと思ったらノックします。ただし最初のノックにはなんの意味もなく、２回目の
 ノックがあった時にディールは終了します。特例として、手札の点数がゼロ点のときは
@@ -246,7 +247,7 @@ const show_rule = () => console.log(`${TIT}
 
 
 ・ディール
-　３人から５人で遊びます。
+　２人から５人で遊びます。
 　参加人数に関わらず、ディーラーは次のように手札を配ります。
 
 　　各プレイヤーに　　...　９枚の手札
@@ -360,7 +361,7 @@ const show_rule = () => console.log(`${TIT}
   }
   if (values.nplayers !== undefined) {
     const n = parseInt(values.nplayers);
-    if (n === NaN || n < 3 || n > 5) {
+    if (n === NaN || n < 2 || n > 5) {
       console.error(`${n} 人では遊べません`);
       exit();
     } else {
@@ -383,9 +384,9 @@ const show_rule = () => console.log(`${TIT}
   const NAMES = [
   /*0*/ 'あまちゃん','ティファニア','まるお','アヤナミ',
   /*1*/ 'チェシャ猫','クーイ','名無し','ルイズ',
-  /*2*/ 'レインマン','ゼロ','のん','レイ',
+  /*2*/ 'のび太','ゼロ','のん','レイ',
   /*3*/ 'ドーナツ','シューニャ','そら','ハイジ',
-  /*4*/ 'ナッシ','ブランク','ナン','００７',
+  /*4*/ 'ナッシ','ブランク','ナン','貞子',
   /*5*/ 'タバサ','ニール','タイチー','平賀才人',
   ];
 
@@ -393,7 +394,7 @@ const show_rule = () => console.log(`${TIT}
   const names = rnd.shuffle(NAMES);
   const pl = [];
   for (let i = 0; i < np - 1; ++i) {
-    pl.push(new Player(names[i], false));
+    pl.push(new CPU(names[i], false));
   }
   const human = new Human();
   pl.push(human);

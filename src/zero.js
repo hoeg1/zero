@@ -1,6 +1,6 @@
 
 export const VER = '0.0.1';
-export const TIT = "Reiner Knizia's Zero";
+export const TIT = "Reiner Knizia's ZERO";
 
 /**
  * 乱数クラス
@@ -212,7 +212,6 @@ export class Player {
     this.hand = undefined;
     this.score = 0;
     this.katen = 0;
-    this.seikaku = name.split().reduce((a, ch) => a + ch.charCodeAt(0), 0) % 6;
   }
   /**
    * 得点を記録。内部で「今回の得点」も記録
@@ -221,9 +220,6 @@ export class Player {
   add_score(s) {
     this.score += s;
     this.katen = s;
-  }
-  del_hand() {
-    this.hand = undefined;
   }
   /**
    * 手札をセット
@@ -234,11 +230,33 @@ export class Player {
     this.hand = hand.toSorted(Player.sort_rank);
     this.on_deal();
   }
+  // Rand と場から適当に手札を作る
+  // Zero でも Rand と同じふるまいをさせられる
+  random_play(rnd, ba) {
+    const hr = rnd.rand(9);
+    const sr = rnd.rand(ba.length);
+    return new Te(this.hand[hr], ba[sr]);
+  }
+  // 継承先で上書き
+  on_deal() { }
+  async think(zero) {
+    return this.random_play(zero, zero.ba);
+  }
+}
+
+export class CPU extends Player {
+  constructor(name) {
+    super(name, false);
+    // あるディールの何回目のプレイかを数える
+    this.count = 0;
+    // 名前から６種類の性格（０〜５の数値）を決める
+    this.seikaku = name.split().reduce((a, ch) => a + ch.charCodeAt(0), 0) % 6;
+  }
   /**
    * 交換したら点数が最小になる手を返す
    * @param {Array<number>} ba - 場札
    * @param {number} cur_min - 現在の目標点
-   * @returns {Te, boolean} - 最小の手と、その手を出しても損か否か
+   * @returns {Te, boolean, number} - 最小の手と、その手を出して損か否か, この手の点
    */
   saisho(ba, cur_min=999) {
     let min = cur_min;
@@ -268,21 +286,48 @@ export class Player {
     return {
       te: new Te(card, swap),
       son: cur_min <= min,
+      ten: cur_min,
     };
   }
-  // Rand と場から適当に手札を作る
-  random_play(rnd, ba) {
-    const hr = rnd.rand(9);
-    const sr = rnd.rand(ba.length);
-    return new Te(this.hand[hr], ba[sr]);
+  on_deal() {
+    this.count = 0;
   }
-  // 継承先で上書き
-  on_deal() { }
   async think(zero) {
+    this.count += 1;
     const sum = get_sum(this.hand);
+    // まだほとんど交換していない状態で点数が低いなら即ノック
+    if (this.count <= 3 && sum <= 9) {
+      //console.log(`1. ${this.name}(${this.seikaku}), cnt: ${this.count}, sum: ${sum}`);
+      return Te.knock();
+    }
     const obj = this.saisho(zero.ba, sum);
     if (obj.son) { // 交換しても変わらないか損になるとき
-      if (sum <= 4 + this.seikaku) return Te.knock();
+      if (zero.knock_count == 2) {
+        // ２回ノックされているなら、交換しても損になる以上「パス」しかない
+        //console.log(`pass. ${this.name}(${this.seikaku}), cnt: ${this.count}, sum: ${sum}`);
+        return Te.knock();
+      }
+      // ノックしたらこれ以上手を交換できないときを含め、
+      //    手札が 5 + 性格 以下ならノック(最大で10点以下のときノック)
+      // ＝＞性格は小さいほどじっくり待つ
+      if (sum <= 5 + this.seikaku) {
+        //console.log(`2. ${this.name}(${this.seikaku}), cnt: ${this.count}, sum: ${sum}`);
+        return Te.knock();
+      }
+      // まだ誰もノックしていないとき：
+      // seikaku は値が大きいほど短気と考える
+      //   たくさん交換しているなら(countが大きいなら)
+      //     他のプレイヤーの手札は小さくなっているはずで、
+      //     自分のスコアもかなり小さくないといけない
+      //     -> 損でも交換して次に期待する
+      //   たくさん交換していないなら(countが小さいなら)
+      //     交換しても損になるのでノックしても良さそう
+      //   countが「まだ少ない」とみなすしきい値は性格で決める
+      //   => しかし、さすがに手札が１５以下くらいはほしい?
+      if (zero.knock_count == 0 && /*sum <= 15 &&*/ this.count < this.seikaku + 1) {
+        //console.log(`3. ${this.name}(${this.seikaku}), cnt: ${this.count}, sum: ${sum}`);
+        return Te.knock();
+      }
     }
     return obj.te;
   }

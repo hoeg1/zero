@@ -1,4 +1,4 @@
-import { Zero, Rand, Player, Te, to_sr, get_sum } from "./zero.js";
+import { Zero, Rand, Player, CPU, Te, to_sr, get_sum } from "./zero.js";
 
 const sleep = ms => new Promise(res=>setTimeout(res, ms));
 
@@ -60,9 +60,9 @@ class Game {
     const NAMES = [
     /*0*/ 'あまちゃん','ティファニア','まるお','アヤナミ',
     /*1*/ 'チェシャ猫','クーイ','名無し','ルイズ',
-    /*2*/ 'レインマン','ゼロ','のん','レイ',
+    /*2*/ 'のび太','ゼロ','のん','レイ',
     /*3*/ 'ドーナツ','シューニャ','そら','ハイジ',
-    /*4*/ 'ナッシ','ブランク','ナン','００７',
+    /*4*/ 'ナッシ','ブランク','ナン','貞子',
     /*5*/ 'タバサ','ニール','タイチー','平賀才人',
     ];
     const rnd = new Rand();
@@ -71,7 +71,7 @@ class Game {
     //
     const pl = [];
     for (let i = 0; i < nplayers - 1; ++i) {
-      pl.push(new Player(names[i], false));
+      pl.push(new CPU(names[i], false));
     }
     this.human = new Human();
     pl.push(this.human);
@@ -115,7 +115,7 @@ class Game {
         const box = document.getElementById(`cpu-${i}-hand`);
         if (i < this.zero.np - 1) {
           this.zero.players[i].sprites = cpu_s;
-          info.textContent = this.zero.players[i].name + ' 0pt';
+          info.textContent = this.zero.players[i].name;
           info.style.visibility = 'visible';
           box.style.visibility = 'visible';
           this.name_doms.push(info);
@@ -347,7 +347,12 @@ class Game {
       this.knock_action = () => {
         // 加点を消す
         for (let [idx, p] of this.zero.players.entries()) {
-          this.name_doms[idx].textContent = `${p.name} -${p.score}pt`;
+          if (p.is_human || this.zero.deal_count == this.zero.np) {
+            this.name_doms[idx].textContent = `${p.name} -${p.score}pt`;
+          } else {
+            // CPU は名前だけにする
+            this.name_doms[idx].textContent = p.name;
+          }
         }
         resolve();
       };
@@ -388,8 +393,8 @@ class Game {
     //
     const winners = this.zero.get_winners();
     const txt = winners.map(p=>p.name).join(', ');
-    alert(`ゲーム終了！\n${txt} の勝ちです`);
-    this.mes(`勝者: ${txt}`);
+    console.log('winner:', txt);
+    this.mes(`ゲーム終了！ ${txt} の勝ち`);
     // return
     this.can_knock = true;
     const knock_btn = document.getElementById('knock_button');
@@ -416,7 +421,7 @@ class Game {
 
 //////////////////////////////////////////////////////////////////////////////
 window.onload = () => {
-  for (let i = 3; i <= 5; ++i) {
+  for (let i = 2; i <= 5; ++i) {
     const but = document.getElementById(`play-${i}`);
     but.addEventListener('click', async () => {
       const g = new Game(i);
