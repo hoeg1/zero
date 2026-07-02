@@ -295,12 +295,15 @@ export class CPU extends Player {
   async think(zero) {
     this.count += 1;
     const sum = get_sum(this.hand);
-    // まだほとんど交換していない状態で点数が低いなら即ノック
-    if (this.count <= 3 && sum <= 9) {
+    const obj = this.saisho(zero.ba, sum);
+    // ゼロになるなら絶対交換
+    if (obj.ten === 0) return obj.te;
+    // まだほとんど交換していない状態で点数が低いなら、
+    // 交換したほうが得で無い限りノック（適当に３点を目安とする）
+    if (this.count <= 3 && sum <= 9 && sum - obj.ten >= 3) {
       //console.log(`1. ${this.name}(${this.seikaku}), cnt: ${this.count}, sum: ${sum}`);
       return Te.knock();
     }
-    const obj = this.saisho(zero.ba, sum);
     if (obj.son) { // 交換しても変わらないか損になるとき
       if (zero.knock_count == 2) {
         // ２回ノックされているなら、交換しても損になる以上「パス」しかない
